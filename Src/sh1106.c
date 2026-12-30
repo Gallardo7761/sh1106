@@ -3,7 +3,7 @@
  * @author  Jose
  * @brief   Driver library for SH1106 OLED display (128x64) using I2C for STM32.
  * @date    13/9/26
- * @project firmware-root
+ * @project firmware
  */
 
 #include "sh1106.h"
