@@ -1,7 +1,7 @@
 /**
  * @file    sh1106.h
  * @author  Jose
- * @brief   Driver library for SH1106 OLED display (128x64) using I2C for STM32F1.
+ * @brief   Driver library for SH1106 OLED display (128x64) using I2C for STM32.
  * @date    13/9/26
  * @project firmware-root
  */
@@ -17,7 +17,15 @@
 #define SH1106_I2C_TIMEOUT          100
 
 #include <stdint.h>
+#if defined(STM32F103xB)
+#include "stm32f1xx_hal.h"
+#elif defined(STM32F411xE)
 #include "stm32f4xx_hal.h"
+#elif defined(STM32WLE5xx)
+#include "stm32wlxx_hal.h"
+#else
+#error "SH1106: unsupported MCU"
+#endif
 
 typedef enum {
     SH1106_PIXEL_OFF = 0x00,

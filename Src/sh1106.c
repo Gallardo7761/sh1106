@@ -1,7 +1,7 @@
 /**
  * @file    sh1106.c
  * @author  Jose
- * @brief   Driver library for SH1106 OLED display (128x64) using I2C for STM32F1.
+ * @brief   Driver library for SH1106 OLED display (128x64) using I2C for STM32.
  * @date    13/9/26
  * @project firmware-root
  */
@@ -200,9 +200,9 @@ void SH1106_Draw_Bitmap(SH1106_Handle_t *h, uint8_t x, uint8_t y, const uint8_t 
     if (h == NULL || bitmap == NULL) return;
     uint8_t bytes_per_row = (width + 7) / 8;
 
-    for (uint8_t row = 0; row < width; row++) {
-        for (uint8_t col = 0; col < height; col++) {
-            uint8_t index = (row * bytes_per_row) + (col / 8);
+    for (uint8_t row = 0; row < height; row++) {
+        for (uint8_t col = 0; col < width; col++) {
+            uint16_t index = (row * bytes_per_row) + (col / 8);
             uint8_t is_on = bitmap[index] & (0x80 >> (col % 8));
             if (is_on)
                 SH1106_Draw_Pixel(h, x + col, y + row, state);
